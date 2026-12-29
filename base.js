@@ -59,12 +59,19 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 });
 
-
 document.querySelectorAll('.carousel .arrow').forEach(arrow => {
   arrow.addEventListener('click', (e) => {
-    e.preventDefault();
     const carousel = arrow.closest('.carousel');
-    const direction = arrow.classList.contains('next') ? 1 : -1;
-    carousel.scrollBy({ left: carousel.clientWidth * direction, behavior: 'smooth' });
+    const target = document.getElementById(arrow.hash.slice(1));
+    if (!carousel || !target || !carousel.contains(target)) return;
+
+    e.preventDefault();
+    const carouselLeft = carousel.getBoundingClientRect().left;
+    const targetLeft = target.getBoundingClientRect().left;
+    carousel.scrollTo({
+      left: carousel.scrollLeft + targetLeft - carouselLeft,
+      behavior: 'smooth'
+    });
   });
 });
+
