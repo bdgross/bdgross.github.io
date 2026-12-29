@@ -58,3 +58,13 @@ document.addEventListener('DOMContentLoaded', function() {
     console.error('Zoom init error:', err);
   }
 });
+
+
+document.querySelectorAll('.carousel .arrow').forEach(arrow => {
+  arrow.addEventListener('click', (e) => {
+    e.preventDefault();
+    const carousel = arrow.closest('.carousel');
+    const direction = arrow.classList.contains('next') ? 1 : -1;
+    carousel.scrollBy({ left: carousel.clientWidth * direction, behavior: 'smooth' });
+  });
+});
