@@ -174,9 +174,9 @@ nav {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit,minmax(200px, 1fr));
 /*  grid-template-columns: repeat(2, 1fr); */
-  gap: 3rem;
+  gap: 2rem;
   width: auto;
 /*  width: 100vw; */
   max-width: 1100px;
@@ -229,7 +229,7 @@ img {
 }
 
 figcaption {
-  font-size: 1rem;
+  font-size: 0.875rem;
 /*  color: #595959; */
   width: 100%;
   letter-spacing: -0.03rem;
