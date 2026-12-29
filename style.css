@@ -461,6 +461,23 @@ blockquote p b {
   }
 }
 
+@media only screen and (max-width: 600px) {
+  .grid {
+    width: 100%;
+    margin-left: 0;
+    grid-template-columns: 1fr;
+    margin-bottom: 3rem;
+  }
+
+  figure {
+  width: 100%;
+  }
+  
+  img {
+  width: 100%;
+  }
+}
+
 @media only screen and (max-width: 767px) {
 
   h1 {
@@ -480,23 +497,6 @@ blockquote p b {
     display: none;
   }
 
-}
-
-@media only screen and (max-width: 600px) {
-  .grid {
-    width: 100%;
-    margin-left: 0;
-    grid-template-columns: 1fr;
-    margin-bottom: 3rem;
-  }
-
-  figure {
-  width: 100%;
-  }
-  
-  img {
-  width: 100%;
-  }
 }
 
 @media (min-width: 768px) {
