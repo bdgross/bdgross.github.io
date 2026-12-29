@@ -59,6 +59,68 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 });
 
+function scrollCarouselToSlide(carousel, slide) {
+  const carouselLeft = carousel.getBoundingClientRect().left;
+  const slideLeft = slide.getBoundingClientRect().left;
+  carousel.scrollTo({
+    left: carousel.scrollLeft + slideLeft - carouselLeft,
+    behavior: 'smooth'
+  });
+}
+
+document.querySelectorAll('.carousel').forEach(carousel => {
+  const slides = Array.from(carousel.querySelectorAll('.slide'));
+  if (slides.length < 2) return;
+
+  const pagination = document.createElement('div');
+  pagination.className = 'carousel-pagination';
+  pagination.setAttribute('role', 'group');
+  pagination.setAttribute(
+    'aria-label',
+    `${carousel.getAttribute('aria-label') || 'Carousel'} slide navigation`
+  );
+
+  const dots = slides.map((slide, index) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'carousel-dot';
+    dot.setAttribute('aria-label', `Go to slide ${index + 1} of ${slides.length}`);
+    dot.addEventListener('click', () => scrollCarouselToSlide(carousel, slide));
+    pagination.append(dot);
+    return dot;
+  });
+
+  carousel.after(pagination);
+
+  function updateActiveDot() {
+    const carouselCenter =
+      carousel.getBoundingClientRect().left + carousel.clientWidth / 2;
+    let activeIndex = 0;
+    let closestDistance = Infinity;
+
+    slides.forEach((slide, index) => {
+      const rect = slide.getBoundingClientRect();
+      const distance = Math.abs(rect.left + rect.width / 2 - carouselCenter);
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        activeIndex = index;
+      }
+    });
+
+    dots.forEach((dot, index) => {
+      if (index === activeIndex) {
+        dot.setAttribute('aria-current', 'true');
+      } else {
+        dot.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  carousel.addEventListener('scroll', updateActiveDot, { passive: true });
+  window.addEventListener('resize', updateActiveDot);
+  updateActiveDot();
+});
+
 document.querySelectorAll('.carousel .arrow').forEach(arrow => {
   arrow.addEventListener('click', (e) => {
     const carousel = arrow.closest('.carousel');
@@ -66,12 +128,7 @@ document.querySelectorAll('.carousel .arrow').forEach(arrow => {
     if (!carousel || !target || !carousel.contains(target)) return;
 
     e.preventDefault();
-    const carouselLeft = carousel.getBoundingClientRect().left;
-    const targetLeft = target.getBoundingClientRect().left;
-    carousel.scrollTo({
-      left: carousel.scrollLeft + targetLeft - carouselLeft,
-      behavior: 'smooth'
-    });
+    scrollCarouselToSlide(carousel, target);
   });
 });
 
