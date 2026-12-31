@@ -83,7 +83,7 @@ p, ul, li {
   margin: 0 0 var(--space) 0;
   font-weight: 300;
   font-size: 1.25rem;
-  line-height: 1.2;
+  line-height: 1.25;
   letter-spacing: -0.02rem;
 }
 
