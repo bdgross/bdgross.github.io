@@ -233,6 +233,7 @@ figcaption {
 /*  color: #595959; */
   width: 100%;
   letter-spacing: -0.03rem;
+  font-weight: 300;
 }
 
 video {
@@ -330,11 +331,12 @@ blockquote p b {
 /* Responsive Grid Container for Carousels */
 .portfolio-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 2rem;
-  max-width: 1050px; /* Keeps 3 columns at a clean, readable size */
+  max-width: 1100px; /* Keeps 3 columns at a clean, readable size */
 /*  margin: 0 auto;
   padding: 20px; */
+  margin-bottom: 4rem;
 }
 
 .carousel-wrapper {
